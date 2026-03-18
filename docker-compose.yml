@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    container_name: docman-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+    volumes:
+      - db-data:/app/data
+
+  frontend:
+    build: ./frontend
+    container_name: docman-ui
+    ports:
+      - "3000:3000"
+
+volumes:
+  db-data:
